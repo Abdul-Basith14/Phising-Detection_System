@@ -205,92 +205,6 @@ The Random Forest model typically achieves:
 - **Recall**: 90-95%
 - **F1-Score**: 91-95%
 
-## 🚀 Deployment
-
-### Local Development
-
-Follow the [Quick Start](#-quick-start) guide above.
-
-### Production Deployment
-
-#### Option 1: Traditional Server
-
-**Frontend (Static Hosting)**
-```bash
-cd client
-npm run build
-# Deploy build/ folder to Netlify, Vercel, or web server
-```
-
-**Backend (Node.js Server)**
-```bash
-cd server
-npm start
-# Deploy to Heroku, DigitalOcean, or your server
-```
-
-**ML API (Python Server)**
-```bash
-cd ml-api
-pip install -r requirements.txt
-python main.py
-# Deploy to Heroku, Railway, or your server
-```
-
-#### Option 2: Docker (Recommended)
-
-Create `docker-compose.yml`:
-
-```yaml
-version: '3.8'
-services:
-  frontend:
-    build: ./client
-    ports:
-      - "3000:80"
-    depends_on:
-      - backend
-      
-  backend:
-    build: ./server
-    ports:
-      - "5000:5000"
-    environment:
-      - MONGODB_URI=mongodb://mongo:27017/phishing_detector
-      - ML_API_URL=http://ml-api:8000
-    depends_on:
-      - mongo
-      - ml-api
-      
-  ml-api:
-    build: ./ml-api
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./ml-api/models:/app/models
-      
-  mongo:
-    image: mongo:latest
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo_data:/data/db
-
-volumes:
-  mongo_data:
-```
-
-Deploy with:
-```bash
-docker-compose up -d
-```
-
-#### Option 3: Cloud Services
-
-**Frontend**: Deploy to Vercel, Netlify, or AWS S3
-**Backend**: Deploy to Heroku, Railway, or AWS EC2
-**ML API**: Deploy to Heroku, Railway, or Google Cloud Run
-**Database**: Use MongoDB Atlas (cloud MongoDB)
 
 ## 🔍 API Documentation
 
@@ -315,31 +229,11 @@ Analyze a URL for phishing.
 }
 ```
 
-#### GET /api/health
-Check service health.
-
-#### GET /api/history?limit=10
-Get recent predictions.
-
-#### GET /api/stats
-Get prediction statistics.
-
 ### ML API Endpoints
 
 #### POST /predict
 Direct ML prediction.
 
-#### GET /health
-ML service health check.
-
-#### GET /model/info
-Model information and performance metrics.
-
-#### POST /predict/batch
-Batch URL prediction (up to 50 URLs).
-
-#### GET /features/extract?url=https://example.com
-Extract features without prediction.
 
 ## 🛠️ Development
 
@@ -364,57 +258,6 @@ phishing-detector-ai/
 └── README.md
 ```
 
-### Adding New Features
-
-**Frontend**: Edit components in `client/src/components/`
-**Backend**: Add routes in `server/routes/`
-**ML**: Modify features in `ml-api/utils/feature_extractor.py`
-
-### Running Tests
-
-```bash
-# Frontend tests
-cd client && npm test
-
-# Backend tests (if implemented)
-cd server && npm test
-
-# ML API tests (if implemented)
-cd ml-api && python -m pytest
-```
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Model file not found**
-```bash
-cd ml-api
-python scripts/data_collection.py
-python scripts/train_model.py
-```
-
-**MongoDB connection failed**
-- Ensure MongoDB is running
-- Check connection string in `.env`
-- For Atlas: whitelist your IP
-
-**CORS errors**
-- Check `CORS_ORIGIN` in backend `.env`
-- Ensure frontend URL is whitelisted
-
-**Module import errors**
-```bash
-cd ml-api
-pip install -r requirements.txt
-```
-
-**Port already in use**
-```bash
-# Find and kill process using port
-lsof -ti:3000 | xargs kill -9  # macOS/Linux
-netstat -ano | findstr :3000   # Windows
-```
 
 ## 🔒 Security Considerations
 
@@ -422,55 +265,6 @@ netstat -ano | findstr :3000   # Windows
 - **Rate Limiting**: API endpoints are rate-limited
 - **CORS Configuration**: Properly configured for production
 - **Environment Variables**: Sensitive data in `.env` files
-- **SQL Injection**: Using MongoDB with Mongoose (NoSQL)
-- **XSS Protection**: React's built-in XSS protection
 
-## 📈 Performance
-
-- **Response Time**: < 100ms for URL analysis
-- **Throughput**: ~1000 requests/minute per service
-- **Memory Usage**: ~200MB total (all services)
-- **Model Size**: ~500KB trained model file
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **PhishTank** - For phishing URL data
-- **scikit-learn** - Machine learning library
-- **FastAPI** - Modern Python web framework
-- **React** - Frontend framework
-- **Express.js** - Node.js web framework
-- **MongoDB** - Database solution
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Troubleshooting](#-troubleshooting) section
-2. Search existing issues on GitHub
-3. Create a new issue with detailed information
-
----
-
-## 🚀 Next Steps
-
-After successful deployment, consider:
-
-1. **Monitoring**: Add logging and monitoring (e.g., Sentry, DataDog)
-2. **Scaling**: Implement load balancing for high traffic
-3. **Security**: Add authentication and authorization
-4. **Features**: Email alerts, browser extension, etc.
-5. **ML Improvements**: Regular model retraining with new data
 
 **Happy Detecting! 🛡️**
