@@ -19,13 +19,7 @@ A full-stack AI-powered phishing website detection system built with MERN stack 
 │   React Client  │    │  Express Server │    │   Python ML API │
 │   (Frontend)    │◄──►│   (Backend)     │◄──►│   (ML Service)  │
 │   Port 3000     │    │   Port 5000     │    │   Port 8000     │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                              │
-                              ▼
-                       ┌─────────────────┐
-                       │    MongoDB      │
-                       │   (Database)    │
-                       └─────────────────┘
+└─────────────────┘    └─────────────────┘    └────────────────
 ```
 
 ## 📋 Prerequisites
